@@ -1,72 +1,10 @@
 "use client"
 
-import type React from "react"
-
-import { useState, useRef } from "react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { BarChart2, Zap, Calendar, CheckCircle } from "lucide-react"
 
 export default function VidaProjectPage() {
-  const [formSubmitting, setFormSubmitting] = useState(false)
-  const [formSubmitted, setFormSubmitted] = useState(false)
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-  })
-  const formRef = useRef<HTMLFormElement>(null)
-
-  // Handle form input changes
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
-
-  // Handle form submission
-  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setFormSubmitting(true)
-
-    try {
-      // Create form data to send
-      const formDataToSend = new FormData()
-      formDataToSend.append("name", formData.name)
-      formDataToSend.append("email", formData.email)
-      formDataToSend.append("company", formData.company)
-
-      // Use our server-side API route to submit the form
-      const response = await fetch("/api/submit-form", {
-        method: "POST",
-        body: formDataToSend,
-      })
-
-      const result = await response.json()
-
-      if (response.ok && result.success) {
-        // Show success message
-        setFormSubmitted(true)
-
-        // Reset form
-        setFormData({
-          name: "",
-          email: "",
-          company: "",
-        })
-      } else {
-        console.error("Form submission failed:", result.error)
-        alert("There was a problem submitting the form. Please try again.")
-      }
-    } catch (error) {
-      console.error("Error submitting form:", error)
-      alert("There was a problem submitting the form. Please try again.")
-    } finally {
-      setFormSubmitting(false)
-    }
-  }
 
   return (
     <main className="min-h-screen">
@@ -495,85 +433,17 @@ export default function VidaProjectPage() {
               Be among the first to experience VIDA AI and transform how your organization makes decisions.
             </p>
 
-            <div className="max-w-md mx-auto p-8 rounded-lg shadow-lg">
-              {formSubmitted ? (
-                <div className="text-center py-8">
-                  <div className="w-16 h-16 bg-blue-600/30 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="h-8 w-8 text-white" />
-                  </div>
-                  <h4 className="text-2xl font-medium mb-4">Thank You!</h4>
-                  <p className="text-blue-100 mb-6">
-                    Your request has been submitted. We'll be in touch with you shortly about early access to VIDA AI.
-                  </p>
-                  <p className="text-sm text-blue-200">
-                    If you have any immediate questions, please contact us at{" "}
-                    <a href="mailto:info@bmodelr.com" className="underline hover:text-white">
-                      info@bmodelr.com
-                    </a>
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <h4 className="text-2xl font-medium mb-6 text-center">VIDA AI Early Access</h4>
-                  <form ref={formRef} onSubmit={handleFormSubmit} className="space-y-6">
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-blue-100 mb-2">
-                        Your Name <span className="text-red-300">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 bg-white/10 border border-blue-300/30 rounded-md text-white placeholder-blue-100/70 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        placeholder="Enter your name"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-blue-100 mb-2">
-                        Your Email <span className="text-red-300">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 bg-white/10 border border-blue-300/30 rounded-md text-white placeholder-blue-100/70 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        placeholder="Enter your email"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="company" className="block text-sm font-medium text-blue-100 mb-2">
-                        Company Name <span className="text-red-300">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="company"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 bg-white/10 border border-blue-300/30 rounded-md text-white placeholder-blue-100/70 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                        placeholder="Enter your company name"
-                      />
-                    </div>
-                    <Button
-                      type="submit"
-                      disabled={formSubmitting}
-                      className="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 transition-colors duration-300"
-                    >
-                      {formSubmitting ? "Submitting..." : "Request Early Access"}
-                    </Button>
-                  </form>
-                  <p className="text-sm text-blue-100 mt-4 text-center">
-                    We'll notify you when early access becomes available.
-                  </p>
-                </>
-              )}
+            <div className="max-w-3xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+              <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLSfFxv_Fbkk598YKD-4uOBH1RmQErhm5p_UMRu5Y6WI_vnutNg/viewform?embedded=true"
+                width="100%"
+                height="800"
+                frameBorder="0"
+                marginHeight={0}
+                marginWidth={0}
+              >
+                Loading…
+              </iframe>
             </div>
           </div>
         </div>
